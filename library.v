@@ -6,7 +6,7 @@
 
 /*##############-Progam_Counter-##############*/
 module Program_Counter (
-    output [31:0] pc,
+    output  reg[31:0] pc,
     input reset,
     input clock
 );
