@@ -5,10 +5,11 @@
 `timescale 1ns/1ps
 
 /*##############-Progam_Counter-##############*/
-module Program_Counter #()(
-    output pc,
+module Program_Counter (
+    output [31:0] pc,
     input feedback,
-    input reset
+    input reset,
+    input clock
 );
 
 always @((negedge reset) or (feedback))begin
