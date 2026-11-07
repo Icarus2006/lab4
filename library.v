@@ -7,7 +7,7 @@
 /*##############-Progam_Counter-##############*/
 module Program_Counter (
     output [31:0] pc,
-    input feedback,
+    input [2:0] feedback,
     input reset,
     input clock
 );
