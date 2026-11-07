@@ -1,0 +1,107 @@
+`include "constants.h"    // Header file with opcodes
+`timescale 1ns/1ps
+
+/*  The CPU for RISCV instruction of R-format only */
+//  It contains bith the Datapath and the Control Unit 
+
+module CPU #(parameter N = 32) (
+      input wire clock, 
+      input wire reset);
+
+reg [31:0] PC;
+ 
+  // ------------------------------------------------------------
+  // Program Counter
+  // ------------------------------------------------------------
+      Program Counter(); 
+ 
+
+     
+
+   // ------------------------------------------------------------
+   // Instruction fields
+   // ------------------------------------------------------------
+    wire [31:0] instr;
+
+    wire [6:0] opcode;
+    wire [4:0] rd;
+    wire [2:0] funct3;
+    wire [4:0] rs1;
+    wire [4:0] rs2;
+    wire [6:0] funct7;
+
+    assign opcode = instr[6:0];
+    assign rd     = instr[11:7];
+    assign funct3 = instr[14:12];
+    assign rs1    = instr[19:15];
+    assign rs2    = instr[24:20];
+    assign funct7 = instr[31:25];
+
+    // ------------------------------------------------------------
+    // Datapath wires
+    // ------------------------------------------------------------
+    wire [N-1:0] rdA;
+    wire [N-1:0] rdB;
+    wire [N-1:0] ALUInA;
+    wire [N-1:0] ALUInB;
+    wire [N-1:0] ALUOut;
+    wire [N-1:0] wRegData;
+
+    wire [3:0] ALUControl;
+    wire       RegWrite;
+    wire       zero;
+
+    // ------------------------------------------------------------
+    // Instruction Memory
+    //
+    // Assumption:
+    // Memory is word-addressed internally, so we use PC[11:2]
+    // to select one of 1024 32-bit words.
+    // ------------------------------------------------------------
+    Memory cpu_IMem (
+                             
+    ); 
+
+
+
+    // ------------------------------------------------------------
+    // Register File
+    //
+    // Read:
+    //   rdA = Register[rs1]
+    //   rdB = Register[rs2]
+    //
+    // Write:
+    //   Register[rd] = wRegData, if RegWrite = 1
+    // ------------------------------------------------------------
+    RegFile #(.N(N)) cpu_regs ( 
+
+    );
+
+
+    // ------------------------------------------------------------
+    // ALU
+    // ------------------------------------------------------------
+    ALU #(.N(N)) cpu_alu (
+
+    );  
+
+
+    // ------------------------------------------------------------
+    // Write-back path
+    //
+    // For R-format only:
+    //   write-back data = ALUOut
+    // ------------------------------------------------------------
+    assign wRegData = ALUOut;
+
+
+    // ------------------------------------------------------------
+    // Control Unit: R-format only
+    //
+    //-------------------------------------------------------------
+    Control control(
+     
+    );
+
+endmodule
