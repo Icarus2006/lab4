@@ -17,7 +17,7 @@ always @((negedge reset) or (feedback))begin
         pc = 32'h00000000;
     end
     else 
-        pc = pc + 4;
+        pc <= pc + 4;
 end
 
 
