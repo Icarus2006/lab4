@@ -7,16 +7,15 @@
 /*##############-Progam_Counter-##############*/
 module Program_Counter (
     output [31:0] pc,
-    input [2:0] feedback,
     input reset,
     input clock
 );
 
-always @((negedge reset) or (feedback))begin
+always @(negedge reset or posedge clock)begin
     if(reset == 1'b0) begin
-        pc = 32'h00000000;
+        pc <= 32'h00000000;
     end
-    else 
+    else  
         pc <= pc + 4;
 end
 
