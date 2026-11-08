@@ -4,25 +4,6 @@
 `define tpd 1
 `timescale 1ns/1ps
 
- /*##############-Progam_Counter-##############*/
- 
-/*module Program_Counter (
-    output  reg[31:0] pc,
-    input reset,
-    input clock
-);
-
-always @(negedge reset or posedge clock)begin
-    if(reset == 1'b0) begin
-        pc <= 32'h00000000;
-    end
-    else  
-        pc <= pc + 4;
-end
-
-
-endmodule*/
-
 /********************  ALU module *********************/
 module ALU #(parameter N = 32) (
     output reg [N-1:0] out,
