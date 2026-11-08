@@ -62,9 +62,17 @@ reg [31:0] PC;
     // Memory is word-addressed internally, so we use PC[11:2]
     // to select one of 1024 32-bit words.
     // ------------------------------------------------------------
-    Memory cpu_IMem (
-                             
+    Memory cpu_IMem ( 
+      .clock(clock),
+      .reset(reset),
+      .ren(1'b1),
+      .wen(1'b0),
+      .addr(PC),
+      .din(),
+      .dout(instr)                             
     ); 
+
+      
 
 
 
