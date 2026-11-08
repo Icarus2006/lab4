@@ -79,6 +79,15 @@ reg [31:0] PC;
     //   Register[rd] = wRegData, if RegWrite = 1
     // ------------------------------------------------------------
     RegFile #(.N(N)) cpu_regs ( 
+      .rdA(rdA),
+      .rdB(rdB), 
+      .wen(wen), 
+      .wd(ALUOut), 
+      .wa(wa), 
+      .clock(clock), 
+      .reset(reset), 
+      .raA(rs1), 
+      .raB(rs2)
 
     );
 
