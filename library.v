@@ -95,11 +95,12 @@ module Memory (
 
 
 // Write the code of the Memory module here...
-assign  dout =  (ren == 1'b1) && (wen == 1'b0) ? data[addr] : 32'bx ;
+assign  dout =  (ren == 1'b1) && (wen == 1'b0) ? data[addr] : 32'bx ; //read memory
 
 always @(negedge clock)begin
-    if(ren == 1'b0 && wen == 1'b1)begin
-        data[addr] <= din; 
+    if(ren == 1'b0 && wen == 1'b1)begin //write memory
+
+        data[word_addr] <= din; 
     end
 
 end
