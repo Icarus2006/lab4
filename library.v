@@ -81,6 +81,7 @@ endmodule
 
 module Memory (
     input         clock,
+    input         reset,
     input         ren,
     input         wen,
     input  [31:0] addr,
@@ -94,6 +95,14 @@ module Memory (
 
 
 // Write the code of the Memory module here...
+assign  dout =  (ren == 1'b1) && (wen == 1'b0) ? data[addr] : 32'bx ;
+
+always @(negedge clock)begin
+    if(ren == 1'b0 && wen == 1'b1)begin
+        data[addr] <= din; 
+    end
+
+end
 
 endmodule
 
