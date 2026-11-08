@@ -51,22 +51,19 @@ module RegFile #(parameter N = 32) (
     integer i;
     reg [31:0] data [N-1:0];
 
-// Write the code for the Register File here
-reg [N-1:0] data[0:31]; /*32 registers*/
-integer i;
-assign rdA = data[raA]; /*giving the value of an address*/
-assign rdB = data[raB];
+    assign rdA = data[raA]; /*giving the value of an address*/
+    assign rdB = data[raB];
 
-always @(negedge clock or negedge reset)begin 
-    if(reset == 1'b0)begin
-        for(i=0; i< 32; i = i+1)begin
-            data[i] <= 32'b0;
+    always @(negedge clock or negedge reset)begin 
+        if(reset == 1'b0)begin
+            for(i=0; i< 32; i = i+1)begin
+                data[i] <= 32'b0;
+            end
+        end
+        else if((wen == 1'b1) && (wa != 5'b0))begin
+        data[wa] <= wd;
         end
     end
-    else if((wen == 1'b1) && (wa != 5'b0))begin
-    data[wa] <= wd;
-    end
-end
 
 endmodule
 
