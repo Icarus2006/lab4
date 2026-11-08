@@ -89,9 +89,9 @@ reg [31:0] PC;
     RegFile #(.N(N)) cpu_regs ( 
       .rdA(rdA),
       .rdB(rdB), 
-      .wen(wen), 
-      .wd(ALUOut), 
-      .wa(wa), 
+      .wen(RegWrite), 
+      .wd(wRegData), 
+      .wa(rd), 
       .clock(clock), 
       .reset(reset), 
       .raA(rs1), 
