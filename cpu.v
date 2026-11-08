@@ -13,8 +13,22 @@ reg [31:0] PC;
   // ------------------------------------------------------------
   // Program Counter
   // ------------------------------------------------------------
-      Program Counter(); 
- 
+/*module Program_Counter (
+      output  reg[31:0] pc,
+      input reset,
+      input clock
+      ); */
+
+      always @(negedge reset or posedge clock)begin
+            if(reset == 1'b0) begin
+            PC <= 32'h00000000;
+            end
+            else  
+                  PC <= PC + 4;
+      end
+
+
+   //   endmodule
 
      
 

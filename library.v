@@ -4,8 +4,9 @@
 `define tpd 1
 `timescale 1ns/1ps
 
-/*##############-Progam_Counter-##############*/
-module Program_Counter (
+ /*##############-Progam_Counter-##############*/
+ 
+/*module Program_Counter (
     output  reg[31:0] pc,
     input reset,
     input clock
@@ -20,7 +21,8 @@ always @(negedge reset or posedge clock)begin
 end
 
 
-endmodule
+endmodule*/
+
 /********************  ALU module *********************/
 module ALU #(parameter N = 32) (
     output reg [N-1:0] out,
@@ -40,6 +42,7 @@ always @(*)begin
         `ALU_SUB: out = inA - inB; /*sub*/
         `ALU_SLT: out = ($signed(inA) < $signed(inB)) ? 1:0; /*set on less than*/
         `ALU_NOR: out= ~ (inA | inB); /*bitwise xor*/
+        `ALU_XOR: out= inA ^ inB;
         default: out = 32'd2026; /*base, dont care*/
     endcase
 end
