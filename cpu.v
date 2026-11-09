@@ -68,7 +68,7 @@ reg [31:0] PC;
       .ren(1'b1),
       .wen(1'b0),
       .addr(PC),
-      .din(),
+      .din(32'd2026),
       .dout(instr)                             
     ); 
 
