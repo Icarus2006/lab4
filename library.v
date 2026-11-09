@@ -10,7 +10,7 @@ module ALU #(parameter N = 32) (
     output             zero,
     input      [N-1:0] inA,
     input      [N-1:0] inB,
-    input      [3:0]   op
+    input      [6:0]   op
 );
 
 
@@ -114,8 +114,12 @@ module Control_Unit (
     output [3:0] ALUControl
 );
 
+assign RegWrite = 1'b1;
 
+always @(posedge clock)begin
+    ALUControl <= opcode;
 
+end
 endmodule
 
 
