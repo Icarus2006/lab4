@@ -118,19 +118,21 @@ assign RegWrite = 1'b1;
 always @(*)begin
     case(opcode)
     `R_format:
-        if({funct7,funct3} == `ALU_AND)
+        if({funct7,funct3} == 10'b0000)
             ALUControl = `ALU_AND;
-        else if({funct7,funct3} == `ALU_OR)
+        else if({funct7,funct3} == 10'b0001)
             ALUControl = `ALU_OR;
-        else if({funct7,funct3} == `ALU_ADD)
+        else if({funct7,funct3} == 10'b0010)
             ALUControl = `ALU_ADD;
-        else if({funct7,funct3} == `ALU_SUB)
+        else if({funct7,funct3} == 10'b0110)
             ALUControl = `ALU_SUB;
-        else if({funct7,funct3} == `ALU_SLT)
+        else if({funct7,funct3} == 10'b0111
             ALUControl = `ALU_SLT;
-        else if({funct7,funct3} == `ALU_XOR)
-            ALUControl = `ALU_XOR;         
-
+        else if({funct7,funct3} == 10'b1111)
+            ALUControl = `ALU_XOR;    
+        else 
+            ALUControl = `ALU_NOP;     
+    default: ALUControl = `ALU_NOP;
     endcase
 
 end
