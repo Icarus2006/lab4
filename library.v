@@ -104,6 +104,20 @@ end
 
 endmodule
 
+/*#####-Control Unit-#####*/
+
+module Control_Unit (
+    input [6:0] opcode,
+    input [14:12] funct3,
+    input [31:25] funct7,
+    output RegWrite,
+    output [3:0] ALUControl
+);
+
+
+
+endmodule
+
 
 /********************  Immediate Generator *********************/
 // It covers all formats : I, S, SB, U, UJ 
@@ -118,3 +132,4 @@ wire [6:0] opcode = instr[6:0];
 // Write the code of the Immediate Generator here...
 
 endmodule
+
