@@ -117,7 +117,7 @@ assign RegWrite = 1'b1;
 
 always @(*)begin
     case(opcode)
-    `R_format:
+    `R_format:b0000000_111
         if({funct7,funct3} == 10'b0000000_111)
             ALUControl = `ALU_AND;
         else if({funct7,funct3} == 10'b0000000_110)
@@ -128,7 +128,7 @@ always @(*)begin
             ALUControl = `ALU_SUB;
         else if({funct7,funct3} == 10'b0000000_010)
             ALUControl = `ALU_SLT;
-        else if({funct7,funct3} == 10'b0000000_111)
+        else if({funct7,funct3} == 10'b0000000_100)
             ALUControl = `ALU_XOR;    
         else 
             ALUControl = `ALU_NOP;     
