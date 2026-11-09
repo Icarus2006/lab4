@@ -22,8 +22,7 @@ always @(*)begin
         `ALU_ADD: out = inA + inB; /*add*/
         `ALU_SUB: out = inA - inB; /*sub*/
         `ALU_SLT: out = ($signed(inA) < $signed(inB)) ? 1:0; /*set on less than*/
-        `ALU_NOR: out= ~ (inA | inB); /*bitwise xor*/
-        `ALU_XOR: out= inA ^ inB;
+        `ALU_XOR: out= inA ^ inB;/*bitwise xor*/
         default: out = 32'd2026; /*base, dont care*/
     endcase
 end
@@ -111,13 +110,28 @@ module Control_Unit (
     input [14:12] funct3,
     input [31:25] funct7,
     output RegWrite,
-    output [3:0] ALUControl
+    output reg [7:0] ALUControl
 );
 
 assign RegWrite = 1'b1;
 
-always @(posedge clock)begin
-    ALUControl <= opcode;
+always @(*)begin
+    case(opcode)
+    `R_format:
+        if({funct7,funct3} == `ALU_AND)
+            ALUControl = `ALU_AND;
+        else if({funct7,funct3} == `ALU_OR)
+            ALUControl = `ALU_OR;
+        else if({funct7,funct3} == `ALU_ADD)
+            ALUControl = `ALU_ADD;
+        else if({funct7,funct3} == `ALU_SUB)
+            ALUControl = `ALU_SUB;
+        else if({funct7,funct3} == `ALU_SLT)
+            ALUControl = `ALU_SLT;
+        else if({funct7,funct3} == `ALU_XOR)
+            ALUControl = `ALU_XOR;         
+
+    endcase
 
 end
 endmodule
