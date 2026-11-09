@@ -110,7 +110,7 @@ module Control_Unit (
     input [14:12] funct3,
     input [31:25] funct7,
     output RegWrite,
-    output reg [7:0] ALUControl
+    output reg [3:0] ALUControl
 );
 
 assign RegWrite = 1'b1;
