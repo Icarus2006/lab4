@@ -10,7 +10,7 @@ module ALU #(parameter N = 32) (
     output             zero,
     input      [N-1:0] inA,
     input      [N-1:0] inB,
-    input      [6:0]   op
+    input      [3:0]   op
 );
 
 
