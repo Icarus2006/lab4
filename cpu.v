@@ -102,7 +102,11 @@ reg [31:0] PC;
     // ALU
     // ------------------------------------------------------------
     ALU #(.N(N)) cpu_alu (
-
+      .ALUOut(out),
+      .zero(zero),
+      .ALUInA(inA),
+      .ALUInB(inB),
+      .ALUControl(op)
     );  
 
 
