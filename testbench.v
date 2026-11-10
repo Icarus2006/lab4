@@ -91,8 +91,8 @@ module cpu_tb();
         repeat (4) @(posedge clock);
 
         // Release reset.
-        reset = 1'b1;
-
+        #1 reset = 1'b1;
+        
         // Wait one cycle, then initialize registers for testing.
         @(posedge clock);
         init_registers();
