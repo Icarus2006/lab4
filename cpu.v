@@ -74,8 +74,6 @@ reg [31:0] PC;
 
       
 
-
-
     // ------------------------------------------------------------
     // Register File
     //
@@ -122,7 +120,11 @@ reg [31:0] PC;
     //
     //-------------------------------------------------------------
     Control control(
-     
+     .RegWrite(RegWrite),
+     .ALUControl(ALUControl),
+     .opcode(opcode),
+     .funct3(funct3),
+     .funct7(funct7)
     );
 
 endmodule
