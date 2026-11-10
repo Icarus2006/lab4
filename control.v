@@ -10,9 +10,8 @@ module Control (
 );
            
 // Write the code of the Control module here...
-assign RegWrite = 1'b1;
-
 always @(*)begin
+    RegWrite = 1'b1;
     case(opcode)
     `R_format:
         if({funct7,funct3} == 10'b0000000_111)

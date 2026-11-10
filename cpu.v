@@ -85,8 +85,8 @@ reg [31:0] PC;
     //   Register[rd] = wRegData, if RegWrite = 1
     // ------------------------------------------------------------
     RegFile #(.N(N)) cpu_regs ( 
-      .rdA(rdA),
-      .rdB(rdB), 
+      .rdA(ALUInA),
+      .rdB(ALUInB), 
       .wen(RegWrite), 
       .wd(wRegData), 
       .wa(rd), 
