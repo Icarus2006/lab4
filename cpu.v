@@ -22,6 +22,16 @@ reg [31:0] PC;
                   PC <= PC + 4;
       end
 
+  // ------------------------------------------------------------
+  // Branching goes here
+  // ------------------------------------------------------------
+   wire        branch_taken; 
+   wire [31:0] PCIncr;
+
+ 
+
+   
+
    // ------------------------------------------------------------
    // Instruction fields
    // ------------------------------------------------------------
@@ -44,8 +54,9 @@ reg [31:0] PC;
     // ------------------------------------------------------------
     // Datapath wires
     // ------------------------------------------------------------
-    wire [N-1:0] rdA;
+   wire [N-1:0] rdA;
     wire [N-1:0] rdB;
+    wire [N-1:0] immediate;
     wire [N-1:0] ALUInA;
     wire [N-1:0] ALUInB;
     wire [N-1:0] ALUOut;
@@ -54,6 +65,16 @@ reg [31:0] PC;
     wire [3:0] ALUControl;
     wire       RegWrite;
     wire       zero;
+
+    wire [N-1:0] DMemIn;
+    wire [N-1:0] DMemOut;
+
+    wire MemRead;
+    wire MemWrite;
+    wire MemToReg;
+    wire BranchEQ;
+    wire BranchNEQ;
+    wire ALUSrc;
 
     // ------------------------------------------------------------
     // Instruction Memory
@@ -96,6 +117,13 @@ reg [31:0] PC;
       .raB(rs2)
 
     );
+    // ------------------------------------------------------------
+    // Image Generator 
+    // ------------------------------------------------------------
+    ImmediateGenerator #(.N(N)) cpu_immed_gen (
+
+    );
+
 
 
     // ------------------------------------------------------------
@@ -107,7 +135,24 @@ reg [31:0] PC;
       .inA(ALUInA),
       .inB(ALUInB),
       .op(ALUControl)
-    );  
+    ); 
+
+    // ------------------------------------------------------------
+    // Data Memory
+    //
+    // Assumption:
+    // Memory is word-addressed internally, so we use addr[11:2]
+    // to select one of 1024 32-bit words.
+    // ------------------------------------------------------------
+    Memory cpu_DMem (
+      .clock(clock),
+      .ren(MemRead),
+      .wen(MemWrite),
+      .dout(DMemOut),
+      .din(DMemIn),
+      .addr(ALUOut) 
+    );
+
 
 
     // ------------------------------------------------------------
@@ -120,10 +165,11 @@ reg [31:0] PC;
 
 
     // ------------------------------------------------------------
-    // Control Unit: R-format only
+    // Control Unit
     //
     //-------------------------------------------------------------
-    Control control(
+    Control control(//διόρθωση για φάση β
+
      .RegWrite(RegWrite),
      .ALUControl(ALUControl),
      .opcode(opcode),

@@ -112,9 +112,21 @@ module ImmediateGenerator #(parameter N = 32) (
     input [31:0]       instr
 );
 
-wire [6:0] opcode = instr[6:0];
-
 // Write the code of the Immediate Generator here...
 
+wire [6:0] opcode = instr[6:0];
+
+always @(*)begin
+    case (opcode)
+        `R_format: immediate = 1'b0;
+        `I_format_ALU: immediate = $signed(instr[31:20]); //-I-Format
+        `I_format_Loads: immediate =  $signed(instr[31:20]); //-I-Format
+        `I_format_Jalr  : immediate = $signed(instr[31:20]); //-I-Format
+        `S_format: immediate = $signed({instr[31:25],  instr[11:7]});  //-S-Format
+        `SB_format  : immediate = $signed({instr[31], instr[7], instr[30:25], instr[11:8], 1'b0}); //-SB-Format
+        default: immediate = 1'b0;
+    endcase
+
+end
 endmodule
 

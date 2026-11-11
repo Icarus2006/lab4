@@ -10,7 +10,7 @@
     `define UJ_format          7'b1101111
 
 // ALUControl: control inputs for the ALU
-    `define ALU_NOP  4'b0000
+    `define ALU_NOP 4'b1110
     `define ALU_AND  4'b0000
     `define ALU_OR   4'b0001
     `define ALU_ADD  4'b0010
