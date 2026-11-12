@@ -1,0 +1,1308 @@
+$date
+	Fri Nov 13 00:44:46 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module cpu_tb $end
+$var parameter 32 ! N $end
+$var reg 1 " clock $end
+$var reg 1 # reset $end
+$var integer 32 $ i [31:0] $end
+$scope module cpu0 $end
+$var wire 32 % DMemIn [31:0] $end
+$var wire 1 & MemRead $end
+$var wire 1 ' MemWrite $end
+$var wire 1 " clock $end
+$var wire 1 # reset $end
+$var wire 32 ( wRegData [31:0] $end
+$var wire 1 ) zero $end
+$var wire 5 * rs2 [4:0] $end
+$var wire 5 + rs1 [4:0] $end
+$var wire 5 , rd [4:0] $end
+$var wire 7 - opcode [6:0] $end
+$var wire 32 . instr [31:0] $end
+$var wire 7 / funct7 [6:0] $end
+$var wire 3 0 funct3 [2:0] $end
+$var wire 1 1 RegWrite $end
+$var wire 32 2 DMemOut [31:0] $end
+$var wire 32 3 ALUOut [31:0] $end
+$var wire 32 4 ALUInB [31:0] $end
+$var wire 32 5 ALUInA [31:0] $end
+$var wire 4 6 ALUControl [3:0] $end
+$var parameter 32 7 N $end
+$var reg 32 8 PC [31:0] $end
+$scope module control $end
+$var wire 3 9 funct3 [2:0] $end
+$var wire 7 : funct7 [6:0] $end
+$var wire 7 ; opcode [6:0] $end
+$var reg 4 < ALUControl [3:0] $end
+$var reg 1 = ALUSrc $end
+$var reg 1 > BranchEQ $end
+$var reg 1 ? BranchNEQ $end
+$var reg 1 @ MemRead $end
+$var reg 1 A MemToReg $end
+$var reg 1 B MemWrite $end
+$var reg 1 1 RegWrite $end
+$upscope $end
+$scope module cpu_DMem $end
+$var wire 1 " clock $end
+$var wire 32 C din [31:0] $end
+$var wire 1 & ren $end
+$var wire 1 D reset $end
+$var wire 1 ' wen $end
+$var wire 10 E word_addr [9:0] $end
+$var wire 32 F dout [31:0] $end
+$var wire 32 G addr [31:0] $end
+$upscope $end
+$scope module cpu_IMem $end
+$var wire 32 H addr [31:0] $end
+$var wire 1 " clock $end
+$var wire 32 I din [31:0] $end
+$var wire 1 J ren $end
+$var wire 1 # reset $end
+$var wire 1 K wen $end
+$var wire 10 L word_addr [9:0] $end
+$var wire 32 M dout [31:0] $end
+$upscope $end
+$scope module cpu_alu $end
+$var wire 4 N op [3:0] $end
+$var wire 1 ) zero $end
+$var wire 32 O inB [31:0] $end
+$var wire 32 P inA [31:0] $end
+$var parameter 32 Q N $end
+$var reg 32 R out [31:0] $end
+$upscope $end
+$scope module cpu_immed_gen $end
+$var wire 32 S instr [31:0] $end
+$var wire 7 T opcode [6:0] $end
+$var parameter 32 U N $end
+$var reg 32 V immediate [31:0] $end
+$upscope $end
+$scope module cpu_regs $end
+$var wire 1 " clock $end
+$var wire 5 W raA [4:0] $end
+$var wire 5 X raB [4:0] $end
+$var wire 32 Y rdA [31:0] $end
+$var wire 32 Z rdB [31:0] $end
+$var wire 1 # reset $end
+$var wire 5 [ wa [4:0] $end
+$var wire 32 \ wd [31:0] $end
+$var wire 1 1 wen $end
+$var parameter 32 ] N $end
+$var integer 32 ^ i [31:0] $end
+$upscope $end
+$upscope $end
+$scope task init_registers $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 _ \data[0] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 ` \data[0] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 a \data[1] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 b \data[1] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 c \data[2] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 d \data[2] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 e \data[3] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 f \data[3] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 g \data[4] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 h \data[4] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 i \data[5] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 j \data[5] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 k \data[6] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 l \data[6] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 m \data[7] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 n \data[7] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 o \data[8] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 p \data[8] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 q \data[9] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 r \data[9] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 s \data[10] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 t \data[10] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 u \data[11] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 v \data[11] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 w \data[12] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 x \data[12] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 y \data[13] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 z \data[13] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 { \data[14] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 | \data[14] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 } \data[15] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 ~ \data[15] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 !" \data[16] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 "" \data[16] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 #" \data[17] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 $" \data[17] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 %" \data[18] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 &" \data[18] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 '" \data[19] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 (" \data[19] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 )" \data[20] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 *" \data[20] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 +" \data[21] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 ," \data[21] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 -" \data[22] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 ." \data[22] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 /" \data[23] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 0" \data[23] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 1" \data[24] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 2" \data[24] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 3" \data[25] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 4" \data[25] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 5" \data[26] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 6" \data[26] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 7" \data[27] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 8" \data[27] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 9" \data[28] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 :" \data[28] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 ;" \data[29] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 <" \data[29] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 =" \data[30] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 >" \data[30] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_regs $end
+$var reg 32 ?" \data[31] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module cpu_tb $end
+$scope module cpu0 $end
+$scope module cpu_IMem $end
+$var reg 32 @" \data[31] [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 ]
+b100000 U
+b100000 Q
+b100000 7
+b100000 !
+$end
+#0
+$dumpvars
+bx @"
+bx ?"
+bx >"
+bx ="
+bx <"
+bx ;"
+bx :"
+bx 9"
+bx 8"
+bx 7"
+bx 6"
+bx 5"
+bx 4"
+bx 3"
+bx 2"
+bx 1"
+bx 0"
+bx /"
+bx ."
+bx -"
+bx ,"
+bx +"
+bx *"
+bx )"
+bx ("
+bx '"
+bx &"
+bx %"
+bx $"
+bx #"
+bx ""
+bx !"
+b101101110000011110110011 ~
+bx }
+b10000000010011100000011 |
+bx {
+b110100000010001000100011 z
+bx y
+b10100110010011010110011 x
+bx w
+b1000000000011000010011 v
+bx u
+b11001000001010001100011 t
+bx s
+b10110000000000010110010011 r
+bx q
+b10101010001010001100011 p
+bx o
+b1000000011000111000010100110011 n
+bx m
+b100000000010010010011 l
+bx k
+b100000111000010001100011 j
+bx i
+b10010000000011 h
+bx g
+b11100000010000000100011 f
+bx e
+b11000101000001110110011 d
+bx c
+b10100000000001100010011 b
+bx a
+b110000000000001010010011 `
+bx _
+bx ^
+bx \
+bx [
+bx Z
+bx Y
+bx X
+bx W
+b0 V
+bz T
+bz S
+bx R
+bx P
+bx O
+bx N
+bx M
+bx L
+0K
+1J
+b11111101010 I
+bx H
+bx G
+bx F
+bx E
+zD
+bz C
+xB
+xA
+x@
+x?
+x>
+x=
+bx <
+bx ;
+bx :
+bx 9
+bx 8
+bx 6
+bx 5
+bx 4
+bx 3
+bx 2
+x1
+bx 0
+bx /
+bx .
+bx -
+bx ,
+bx +
+bx *
+x)
+bx (
+z'
+z&
+bz %
+b100000 $
+1#
+0"
+$end
+#1000
+b111111010 E
+0)
+b11111101010 (
+b11111101010 \
+b11111101010 3
+b11111101010 G
+b11111101010 R
+b0 /
+b0 :
+b0 4
+b0 O
+b0 Z
+b1100 *
+b1100 X
+b0 5
+b0 P
+b0 Y
+b0 +
+b0 W
+b0 0
+b0 9
+b101 ,
+b101 [
+b10011 -
+b10011 ;
+b110000000000001010010011 .
+b110000000000001010010011 M
+b0 L
+b0 ?"
+b0 ="
+b0 ;"
+b0 9"
+b0 7"
+b0 5"
+b0 3"
+b0 1"
+b0 /"
+b0 -"
+b0 +"
+b0 )"
+b0 '"
+b0 %"
+b0 #"
+b0 !"
+b0 }
+b0 {
+b0 y
+b0 w
+b0 u
+b0 s
+b0 q
+b0 o
+b0 m
+b0 k
+b0 i
+b0 g
+b0 e
+b0 c
+b0 a
+b0 _
+b0 8
+b0 H
+b100000 ^
+0#
+#5000
+1"
+#10000
+b0 ?"
+b0 ="
+b0 ;"
+b0 9"
+b0 7"
+b0 5"
+b0 3"
+b0 1"
+b0 /"
+b0 -"
+b0 +"
+b0 )"
+b0 '"
+b0 %"
+b0 #"
+b0 !"
+b0 }
+b0 {
+b0 y
+b0 w
+b0 u
+b0 s
+b0 q
+b0 o
+b0 m
+b0 k
+b0 i
+b0 g
+b0 e
+b0 c
+b0 a
+b0 _
+b100000 ^
+0"
+#15000
+1"
+#20000
+b0 ?"
+b0 ="
+b0 ;"
+b0 9"
+b0 7"
+b0 5"
+b0 3"
+b0 1"
+b0 /"
+b0 -"
+b0 +"
+b0 )"
+b0 '"
+b0 %"
+b0 #"
+b0 !"
+b0 }
+b0 {
+b0 y
+b0 w
+b0 u
+b0 s
+b0 q
+b0 o
+b0 m
+b0 k
+b0 i
+b0 g
+b0 e
+b0 c
+b0 a
+b0 _
+b100000 ^
+0"
+#25000
+1"
+#30000
+b0 ?"
+b0 ="
+b0 ;"
+b0 9"
+b0 7"
+b0 5"
+b0 3"
+b0 1"
+b0 /"
+b0 -"
+b0 +"
+b0 )"
+b0 '"
+b0 %"
+b0 #"
+b0 !"
+b0 }
+b0 {
+b0 y
+b0 w
+b0 u
+b0 s
+b0 q
+b0 o
+b0 m
+b0 k
+b0 i
+b0 g
+b0 e
+b0 c
+b0 a
+b0 _
+b100000 ^
+0"
+#35000
+1"
+#36000
+1#
+#40000
+0"
+#45000
+b101 *
+b101 X
+b110 ,
+b110 [
+b10100000000001100010011 .
+b10100000000001100010011 M
+b1 L
+b100 8
+b100 H
+b11111 ?"
+b11110 ="
+b11101 ;"
+b11100 9"
+b11011 7"
+b11010 5"
+b11001 3"
+b11000 1"
+b10111 /"
+b10110 -"
+b10101 +"
+b10100 )"
+b10011 '"
+b10010 %"
+b10001 #"
+b10000 !"
+b1111 }
+b1110 {
+b1101 y
+b1100 w
+b101 4
+b101 O
+b101 Z
+b1011 u
+b1010 s
+b1001 q
+b1000 o
+b111 m
+b110 k
+b101 i
+b100 g
+b11 e
+b10 c
+b1 a
+b0 _
+b100000 $
+1"
+#50000
+0"
+#55000
+b110 4
+b110 O
+b110 Z
+b110 *
+b110 X
+b101 5
+b101 P
+b101 Y
+b101 +
+b101 W
+b111 ,
+b111 [
+b110011 -
+b110011 ;
+b11000101000001110110011 .
+b11000101000001110110011 M
+b10 L
+b1000 8
+b1000 H
+1"
+#60000
+0"
+#65000
+b111 4
+b111 O
+b111 Z
+b111 *
+b111 X
+b0 5
+b0 P
+b0 Y
+b0 +
+b0 W
+b10 0
+b10 9
+b0 ,
+b0 [
+b100011 -
+b100011 ;
+b11100000010000000100011 .
+b11100000010000000100011 M
+b11 L
+b1100 8
+b1100 H
+1"
+#70000
+0"
+#75000
+b0 4
+b0 O
+b0 Z
+b0 *
+b0 X
+b1000 ,
+b1000 [
+b11 -
+b11 ;
+b10010000000011 .
+b10010000000011 M
+b100 L
+b10000 8
+b10000 H
+1"
+#80000
+0"
+#85000
+b1000 4
+b1000 O
+b1000 Z
+b1000 *
+b1000 X
+b111 5
+b111 P
+b111 Y
+b111 +
+b111 W
+b0 0
+b0 9
+b1100011 -
+b1100011 ;
+b100000111000010001100011 .
+b100000111000010001100011 M
+b101 L
+b10100 8
+b10100 H
+1"
+#90000
+0"
+#95000
+b1 4
+b1 O
+b1 Z
+b1 *
+b1 X
+b0 5
+b0 P
+b0 Y
+b0 +
+b0 W
+b1001 ,
+b1001 [
+b10011 -
+b10011 ;
+b100000000010010010011 .
+b100000000010010010011 M
+b110 L
+b11000 8
+b11000 H
+1"
+#100000
+0"
+#105000
+b100000 /
+b100000 :
+b110 4
+b110 O
+b110 Z
+b110 *
+b110 X
+b111 5
+b111 P
+b111 Y
+b111 +
+b111 W
+b1010 ,
+b1010 [
+b110011 -
+b110011 ;
+b1000000011000111000010100110011 .
+b1000000011000111000010100110011 M
+b111 L
+b11100 8
+b11100 H
+1"
+#110000
+0"
+#115000
+b0 /
+b0 :
+b101 4
+b101 O
+b101 Z
+b101 *
+b101 X
+b1010 5
+b1010 P
+b1010 Y
+b1010 +
+b1010 W
+b1 0
+b1 9
+b1000 ,
+b1000 [
+b1100011 -
+b1100011 ;
+b10101010001010001100011 .
+b10101010001010001100011 M
+b1000 L
+b100000 8
+b100000 H
+1"
+#120000
+0"
+#125000
+b1 /
+b1 :
+b1100 4
+b1100 O
+b1100 Z
+b1100 *
+b1100 X
+b0 5
+b0 P
+b0 Y
+b0 +
+b0 W
+b0 0
+b0 9
+b1011 ,
+b1011 [
+b10011 -
+b10011 ;
+b10110000000000010110010011 .
+b10110000000000010110010011 M
+b1001 L
+b100100 8
+b100100 H
+1"
+#130000
+0"
+#135000
+b0 /
+b0 :
+b110 4
+b110 O
+b110 Z
+b110 *
+b110 X
+b1000 5
+b1000 P
+b1000 Y
+b1000 +
+b1000 W
+b1 0
+b1 9
+b1000 ,
+b1000 [
+b1100011 -
+b1100011 ;
+b11001000001010001100011 .
+b11001000001010001100011 M
+b1010 L
+b101000 8
+b101000 H
+1"
+#140000
+0"
+#145000
+b10 4
+b10 O
+b10 Z
+b10 *
+b10 X
+b0 5
+b0 P
+b0 Y
+b0 +
+b0 W
+b0 0
+b0 9
+b1100 ,
+b1100 [
+b10011 -
+b10011 ;
+b1000000000011000010011 .
+b1000000000011000010011 M
+b1011 L
+b101100 8
+b101100 H
+1"
+#150000
+0"
+#155000
+b101 4
+b101 O
+b101 Z
+b101 *
+b101 X
+b110 5
+b110 P
+b110 Y
+b110 +
+b110 W
+b10 0
+b10 9
+b1101 ,
+b1101 [
+b110011 -
+b110011 ;
+b10100110010011010110011 .
+b10100110010011010110011 M
+b1100 L
+b110000 8
+b110000 H
+1"
+#160000
+0"
+#165000
+b1101 4
+b1101 O
+b1101 Z
+b1101 *
+b1101 X
+b0 5
+b0 P
+b0 Y
+b0 +
+b0 W
+b100 ,
+b100 [
+b100011 -
+b100011 ;
+b110100000010001000100011 .
+b110100000010001000100011 M
+b1101 L
+b110100 8
+b110100 H
+1"
+#170000
+0"
+#175000
+b100 4
+b100 O
+b100 Z
+b100 *
+b100 X
+b1110 ,
+b1110 [
+b11 -
+b11 ;
+b10000000010011100000011 .
+b10000000010011100000011 M
+b1110 L
+b111000 8
+b111000 H
+1"
+#180000
+0"
+#185000
+b1011 4
+b1011 O
+b1011 Z
+b1011 *
+b1011 X
+b1110 5
+b1110 P
+b1110 Y
+b1110 +
+b1110 W
+b0 0
+b0 9
+b1111 ,
+b1111 [
+b110011 -
+b110011 ;
+b101101110000011110110011 .
+b101101110000011110110011 M
+b1111 L
+b111100 8
+b111100 H
+1"
+#190000
+0"
+#195000
+bx /
+bx :
+bx 4
+bx O
+bx Z
+bx *
+bx X
+bx 5
+bx P
+bx Y
+bx +
+bx W
+bx 0
+bx 9
+bx ,
+bx [
+bx -
+bx ;
+bx .
+bx M
+b10000 L
+b1000000 8
+b1000000 H
+1"
+#200000
+0"
+#205000
+b10001 L
+b1000100 8
+b1000100 H
+1"
+#210000
+0"
+#215000
+b10010 L
+b1001000 8
+b1001000 H
+1"
+#220000
+0"
+#225000
+b10011 L
+b1001100 8
+b1001100 H
+1"
+#230000
+0"
+#235000
+b10100 L
+b1010000 8
+b1010000 H
+1"
+#240000
+0"
+#245000
+b10101 L
+b1010100 8
+b1010100 H
+b10000 $
+1"
