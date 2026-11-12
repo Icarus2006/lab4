@@ -1,0 +1,82 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Nov 12 23:22:27 2026
+[*]
+[dumpfile] "/home/bonis/Organosi/Lab4/partA_Input_Files/tb_dumpfile.vcd"
+[dumpfile_mtime] "Thu Nov 12 23:22:16 2026"
+[dumpfile_size] 36769
+[savefile] "/home/bonis/Organosi/Lab4/partA_Input_Files/waveform.gtkw"
+[timestart] 0
+[size] 2560 1033
+[pos] -27 -24
+*-14.600000 45000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] cpu_tb.
+[treeopen] cpu_tb.cpu0.
+[sst_width] 278
+[signals_width] 326
+[sst_expanded] 1
+[sst_vpaned_height] 309
+@200
+---- Ρολόι / Reset ---
+@28
+cpu_tb.cpu0.clock
+cpu_tb.cpu0.reset
+@200
+-
+@28
+cpu_tb.cpu0.clock
+@22
+cpu_tb.cpu0.PC[31:0]
+cpu_tb.cpu0.instr[31:0]
+@28
+cpu_tb.cpu0.opcode[6:0]
+cpu_tb.cpu0.funct3[2:0]
+cpu_tb.cpu0.funct7[6:0]
+@24
+cpu_tb.cpu0.rs1[4:0]
+cpu_tb.cpu0.rs2[4:0]
+cpu_tb.cpu0.rd[4:0]
+@200
+---- Control ---
+@28
+cpu_tb.cpu0.clock
+cpu_tb.cpu0.RegWrite
+@22
+cpu_tb.cpu0.ALUControl[3:0]
+@200
+---- Execute (ALU) ---
+@28
+cpu_tb.cpu0.clock
+@424
+cpu_tb.cpu0.ALUInA[31:0]
+cpu_tb.cpu0.ALUInB[31:0]
+cpu_tb.cpu0.ALUOut[31:0]
+@28
+cpu_tb.cpu0.zero
+@200
+---- Write-back ---
+@28
+cpu_tb.cpu0.clock
+@424
+cpu_tb.cpu0.wRegData[31:0]
+@200
+---- Καταχωρητές x1-x14 ---
+@28
+cpu_tb.cpu0.clock
+@424
++{x1} cpu_tb.cpu0.cpu_regs.\data[1][31:0]
++{x2} cpu_tb.cpu0.cpu_regs.\data[2][31:0]
++{x3} cpu_tb.cpu0.cpu_regs.\data[3][31:0]
++{x4} cpu_tb.cpu0.cpu_regs.\data[4][31:0]
++{x5} cpu_tb.cpu0.cpu_regs.\data[5][31:0]
++{x6} cpu_tb.cpu0.cpu_regs.\data[6][31:0]
++{x7} cpu_tb.cpu0.cpu_regs.\data[7][31:0]
++{x8} cpu_tb.cpu0.cpu_regs.\data[8][31:0]
++{x9} cpu_tb.cpu0.cpu_regs.\data[9][31:0]
++{x10} cpu_tb.cpu0.cpu_regs.\data[10][31:0]
++{x11} cpu_tb.cpu0.cpu_regs.\data[11][31:0]
++{x12} cpu_tb.cpu0.cpu_regs.\data[12][31:0]
++{x13} cpu_tb.cpu0.cpu_regs.\data[13][31:0]
++{x14} cpu_tb.cpu0.cpu_regs.\data[14][31:0]
+[pattern_trace] 1
+[pattern_trace] 0
