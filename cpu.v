@@ -19,7 +19,7 @@ reg [31:0] PC;
             PC <= 32'h00000000;
             end
             else  
-                  PC <= PC + 4;
+                  PC <= PC + PCIncr;
       end
 
   // ------------------------------------------------------------
@@ -28,9 +28,9 @@ reg [31:0] PC;
    wire        branch_taken; 
    wire [31:0] PCIncr;
 
- 
-
-   
+  assign branch_taken = (BranchEQ & zero) | (BranchNEQ & !zero);
+  
+  assign PCIncr =  (branch_taken == 1'b1) ? immediate : 4;
 
    // ------------------------------------------------------------
    // Instruction fields
@@ -85,7 +85,6 @@ reg [31:0] PC;
     // ------------------------------------------------------------
     Memory cpu_IMem ( 
       .clock(clock),
-      .reset(reset),
       .ren(1'b1),
       .wen(1'b0),
       .addr(PC),
@@ -106,8 +105,8 @@ reg [31:0] PC;
     //   Register[rd] = wRegData, if RegWrite = 1
     // ------------------------------------------------------------
     RegFile #(.N(N)) cpu_regs ( 
-      .rdA(ALUInA),
-      .rdB(ALUInB), 
+      .rdA(rdA),
+      .rdB(rdB), 
       .wen(RegWrite), 
       .wd(wRegData), 
       .wa(rd), 
@@ -121,14 +120,17 @@ reg [31:0] PC;
     // Image Generator 
     // ------------------------------------------------------------
     ImmediateGenerator #(.N(N)) cpu_immed_gen (
-
+      .instr(instr),
+      .immediate(immediate)
     );
-
 
 
     // ------------------------------------------------------------
     // ALU
     // ------------------------------------------------------------
+    assign ALUInA = rdA;
+    assign ALUInB = (ALUSrc == 1) ? immediate : rdB;
+
     ALU #(.N(N)) cpu_alu (
       .out(ALUOut),
       .zero(zero),
@@ -144,6 +146,9 @@ reg [31:0] PC;
     // Memory is word-addressed internally, so we use addr[11:2]
     // to select one of 1024 32-bit words.
     // ------------------------------------------------------------
+    assign DMemIn = rdB;
+
+    
     Memory cpu_DMem (
       .clock(clock),
       .ren(MemRead),
@@ -154,14 +159,13 @@ reg [31:0] PC;
     );
 
 
-
     // ------------------------------------------------------------
     // Write-back path
     //
     // For R-format only:
     //   write-back data = ALUOut
     // ------------------------------------------------------------
-    assign wRegData = ALUOut;
+    assign wRegData = (MemToReg == 1) ? DMemOut : ALUOut; 
 
 
     // ------------------------------------------------------------
@@ -171,7 +175,13 @@ reg [31:0] PC;
     Control control(//διόρθωση για φάση β
 
      .RegWrite(RegWrite),
+     .MemRead(MemRead),
+     .MemWrite(MemWrite),
+     .MemToReg(MemToReg),
      .ALUControl(ALUControl),
+     .ALUSrc(ALUSrc),
+     .BranchEQ(BranchEQ),
+     .BranchNEQ(BranchNEQ),
      .opcode(opcode),
      .funct3(funct3),
      .funct7(funct7)

@@ -53,10 +53,11 @@ module cpu_tb();
         $dumpfile("tb_dumpfile.vcd");
         $dumpvars(0, cpu_tb);
 
-        for (i = 0; i < 32; i = i + 1) begin
-            $dumpvars(1, cpu0.cpu_regs.data[i]);
-            $dumpvars(1, cpu0.cpu_IMem.data[i]);
-        end
+      for (i = 0; i < 32; i = i + 1) begin
+          $dumpvars(1, cpu0.cpu_regs.data[i]);
+          $dumpvars(1, cpu0.cpu_IMem.data[i]);
+          $dumpvars(1, cpu0.cpu_DMem.data[i]);
+      end
     end
 
 
@@ -91,18 +92,23 @@ module cpu_tb();
         repeat (4) @(posedge clock);
 
         // Release reset.
-        #1 reset = 1'b1;
-        
-        // Wait one cycle, then initialize registers for testing.
-        @(posedge clock);
+        #1
+        reset = 1'b1;
+
+
+       // wait a tiny amount of simulation time
+       // so reset effects have finished
+        #1;
+
+       // initialize registers 
         init_registers();
 
         // Run program.
-        repeat (20) @(posedge clock);
+        repeat (200) @(posedge clock);
 
         // Print useful final state.
         $display("\nFinal register state:");
-        for (i = 0; i < 16; i = i + 1) begin
+        for (i = 0; i < 32; i = i + 1) begin
             $display("x%0d = %0d   0x%08h", i, cpu0.cpu_regs.data[i], cpu0.cpu_regs.data[i]);
         end
 

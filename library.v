@@ -77,7 +77,6 @@ endmodule
 
 module Memory (
     input         clock,
-    input         reset,
     input         ren,
     input         wen,
     input  [31:0] addr,
