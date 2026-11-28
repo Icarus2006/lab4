@@ -16,7 +16,8 @@ module Control (
       input [6:0] funct7
 );
 
-    // Place the code for the control module here 
+    // Main decoder: one case per instruction format.
+    // Every branch assigns all 8 outputs (no latches).
 always @(*)begin
     case(opcode)
     `R_format: begin

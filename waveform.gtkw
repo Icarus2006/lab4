@@ -2,10 +2,6 @@
 [*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
 [*] Thu Nov 12 23:22:27 2026
 [*]
-[dumpfile] "/home/bonis/Organosi/Lab4/partA_Input_Files/tb_dumpfile.vcd"
-[dumpfile_mtime] "Thu Nov 12 23:22:16 2026"
-[dumpfile_size] 36769
-[savefile] "/home/bonis/Organosi/Lab4/partA_Input_Files/waveform.gtkw"
 [timestart] 0
 [size] 2560 1033
 [pos] -27 -24

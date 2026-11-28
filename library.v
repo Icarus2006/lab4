@@ -14,7 +14,8 @@ module ALU #(parameter N = 32) (
 );
 
 
-// Write the code of the ALU module here...
+// Combinational ALU, operation selected by op (codes in constants.h).
+// zero = 1 when the result is 0 (used by beq/bne).
 always @(*)begin
     case (op)
         `ALU_AND: out = inA & inB; /*bitwise and*/
@@ -23,7 +24,7 @@ always @(*)begin
         `ALU_SUB: out = inA - inB; /*sub*/
         `ALU_SLT: out = ($signed(inA) < $signed(inB)) ? 1:0; /*set on less than*/
         `ALU_XOR: out= inA ^ inB;/*bitwise xor*/
-        default: out = 32'd2026; /*base, dont care*/
+        default: out = 32'd2026; /*NOP or unknown op: don't-care value*/
     endcase
 end
 assign zero = (out == 0);
@@ -34,6 +35,7 @@ endmodule
 
 /********************  Register File module *********************/
 // Writes happen on the negedge of clock.
+// Async active-low reset clears all registers. x0 is never written.
 
 module RegFile #(parameter N = 32) (
     input         clock,
@@ -50,8 +52,8 @@ module RegFile #(parameter N = 32) (
     integer i;
     reg [31:0] data [N-1:0];
 
-    assign rdA = data[raA]; /*giving the value of an address*/
-    assign rdB = data[raB];
+    assign rdA = data[raA]; /*asynchronous read: rdA = x[raA]*/
+    assign rdB = data[raB]; /*asynchronous read: rdB = x[raB]*/
 
     always @(negedge clock or negedge reset)begin 
         if(reset == 1'b0)begin
@@ -89,7 +91,8 @@ module Memory (
     wire [9:0] word_addr = addr[11:2];
 
 
-// Write the code of the Memory module here...
+// word_addr = addr[11:2]: byte address -> word index (divide by 4).
+// Read is combinational, dout = x when not reading.
 assign  dout =  (ren == 1'b1) && (wen == 1'b0) ? data[word_addr] : 32'bx ; //read memory
 
 always @(negedge clock)begin
@@ -104,14 +107,14 @@ endmodule
 
 
 /********************  Immediate Generator *********************/
-// It covers all formats : I, S, SB, U, UJ 
+// Supports formats: I (addi, lw, jalr), S (sw), SB (beq, bne).
+// All immediates are sign-extended with $signed.
+// SB: bit 0 is always 0, so the result is already a byte offset (no shift).
 
 module ImmediateGenerator #(parameter N = 32) (
     output reg [N-1:0] immediate,
     input [31:0]       instr
 );
-
-// Write the code of the Immediate Generator here...
 
 wire [6:0] opcode = instr[6:0];
 

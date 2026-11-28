@@ -1,8 +1,8 @@
 `include "constants.h"    // Header file with opcodes
 `timescale 1ns/1ps
 
-/*  The CPU for RISCV instruction of R-format only */
-//  It contains bith the Datapath and the Control Unit 
+/*  Single-cycle RISC-V CPU: R-format (add, sub, and, or, slt, xor), addi, lw, sw, beq, bne */
+//  It contains both the Datapath and the Control Unit
 
 module CPU #(parameter N = 32) (
       input wire clock, 
@@ -12,6 +12,7 @@ reg [31:0] PC;
  
   // ------------------------------------------------------------
   // Program Counter
+  // Async active-low reset -> PC = 0, otherwise PC = PC + PCIncr on posedge
   // ------------------------------------------------------------
 
       always @(negedge reset or posedge clock)begin
@@ -23,7 +24,9 @@ reg [31:0] PC;
       end
 
   // ------------------------------------------------------------
-  // Branching goes here
+  // Branch decision and next-PC increment
+  //   beq: taken if zero = 1, bne: taken if zero = 0
+  //   PCIncr = immediate if taken, else 4
   // ------------------------------------------------------------
    wire        branch_taken; 
    wire [31:0] PCIncr;
@@ -117,7 +120,8 @@ reg [31:0] PC;
 
     );
     // ------------------------------------------------------------
-    // Image Generator 
+    // Immediate Generator
+    // Builds the sign-extended immediate (I, S, SB formats)
     // ------------------------------------------------------------
     ImmediateGenerator #(.N(N)) cpu_immed_gen (
       .instr(instr),
@@ -127,6 +131,7 @@ reg [31:0] PC;
 
     // ------------------------------------------------------------
     // ALU
+    // inA = rs1, inB = rs2 or immediate (selected by ALUSrc)
     // ------------------------------------------------------------
     assign ALUInA = rdA;
     assign ALUInB = (ALUSrc == 1) ? immediate : rdB;
@@ -141,6 +146,7 @@ reg [31:0] PC;
 
     // ------------------------------------------------------------
     // Data Memory
+    // lw: MemRead = 1, sw: MemWrite = 1 (data to store = rs2)
     //
     // Assumption:
     // Memory is word-addressed internally, so we use addr[11:2]
@@ -162,17 +168,17 @@ reg [31:0] PC;
     // ------------------------------------------------------------
     // Write-back path
     //
-    // For R-format only:
-    //   write-back data = ALUOut
+    // MemToReg = 1 (lw):   write-back data = DMemOut
+    // MemToReg = 0 (other): write-back data = ALUOut
     // ------------------------------------------------------------
     assign wRegData = (MemToReg == 1) ? DMemOut : ALUOut; 
 
 
     // ------------------------------------------------------------
     // Control Unit
-    //
+    // Decodes opcode/funct3/funct7 into the control signals
     //-------------------------------------------------------------
-    Control control(//διόρθωση για φάση β
+    Control control(
 
      .RegWrite(RegWrite),
      .MemRead(MemRead),
